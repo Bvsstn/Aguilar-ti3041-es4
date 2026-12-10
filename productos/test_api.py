@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
 from django.urls import reverse
 
 from rest_framework.test import APITestCase
@@ -21,6 +22,30 @@ class ProductoApiTests(APITestCase):
             stock=12,
             imagen_url='https://example.com/martillo.jpg',
         )
+
+    def _obtain_token_pair(self):
+        user_model = get_user_model()
+        user_model.objects.create_superuser(
+            username='api-admin',
+            password='test-password',
+        )
+        response = self.client.post(
+            reverse('token_obtain_pair'),
+            {
+                'username': 'api-admin',
+                'password': 'test-password',
+            },
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'application/json')
+        self.assertIn('access', response.json())
+        self.assertIn('refresh', response.json())
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {response.json()['access']}",
+        )
+        return response.json()
 
     def test_list_is_public_and_returns_json(self):
         response = self.client.get(reverse('api_producto_list'))
@@ -85,6 +110,7 @@ class ProductoApiTests(APITestCase):
         self.assertIn('stock', invalid_stock.errors)
 
     def test_create_returns_201_and_stores_product(self):
+        self._obtain_token_pair()
         response = self.client.post(
             reverse('api_producto_list'),
             {
@@ -106,6 +132,7 @@ class ProductoApiTests(APITestCase):
         self.assertEqual(producto.imagen_url, 'https://example.com/taladro.jpg')
 
     def test_invalid_create_returns_400_without_creating_product(self):
+        self._obtain_token_pair()
         payload = {
             'nombre': 'Producto inválido',
             'categoria': self.categoria.pk,
@@ -129,6 +156,7 @@ class ProductoApiTests(APITestCase):
         ).exists())
 
     def test_create_without_image_url_returns_400(self):
+        self._obtain_token_pair()
         response = self.client.post(
             reverse('api_producto_list'),
             {
@@ -147,6 +175,7 @@ class ProductoApiTests(APITestCase):
         ).exists())
 
     def test_put_and_patch_update_product(self):
+        self._obtain_token_pair()
         url = reverse('api_producto_detail', kwargs={'pk': self.producto.pk})
         put_response = self.client.put(
             url,
@@ -177,6 +206,7 @@ class ProductoApiTests(APITestCase):
         self.assertEqual(self.producto.stock, 3)
 
     def test_delete_returns_204_and_removes_product(self):
+        self._obtain_token_pair()
         response = self.client.delete(reverse(
             'api_producto_detail',
             kwargs={'pk': self.producto.pk},
@@ -186,9 +216,60 @@ class ProductoApiTests(APITestCase):
         self.assertFalse(Producto.objects.filter(pk=self.producto.pk).exists())
 
     def test_delete_missing_product_returns_404(self):
+        self._obtain_token_pair()
         response = self.client.delete(reverse(
             'api_producto_detail',
             kwargs={'pk': self.producto.pk + 1},
         ))
 
         self.assertEqual(response.status_code, 404)
+
+    def test_writes_without_valid_jwt_return_401(self):
+        collection_url = reverse('api_producto_list')
+        detail_url = reverse(
+            'api_producto_detail',
+            kwargs={'pk': self.producto.pk},
+        )
+        payload = {
+            'nombre': 'Producto protegido',
+            'categoria': self.categoria.pk,
+            'precio': '1500.00',
+            'stock': 2,
+            'imagen_url': 'https://example.com/protegido.jpg',
+        }
+        responses = [
+            self.client.post(collection_url, payload, format='json'),
+            self.client.put(detail_url, payload, format='json'),
+            self.client.patch(detail_url, {'stock': 1}, format='json'),
+            self.client.delete(detail_url),
+        ]
+
+        for response in responses:
+            with self.subTest(status=response.status_code):
+                self.assertEqual(response.status_code, 401)
+                self.assertEqual(response['Content-Type'], 'application/json')
+
+        self.client.credentials(HTTP_AUTHORIZATION='Bearer invalid-token')
+        response = self.client.post(collection_url, payload, format='json')
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(Producto.objects.count(), 1)
+
+    def test_refresh_rotates_tokens_and_blacklists_previous_refresh(self):
+        tokens = self._obtain_token_pair()
+        response = self.client.post(
+            reverse('token_refresh'),
+            {'refresh': tokens['refresh']},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('access', response.json())
+        self.assertIn('refresh', response.json())
+        self.assertNotEqual(response.json()['refresh'], tokens['refresh'])
+
+        reused_response = self.client.post(
+            reverse('token_refresh'),
+            {'refresh': tokens['refresh']},
+            format='json',
+        )
+        self.assertEqual(reused_response.status_code, 401)

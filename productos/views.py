@@ -19,20 +19,20 @@ from .forms import (
 from .models import Categoria, Producto
 
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from .serializers import ProductoSerializer
 
 
 class ProductoListAPIView(generics.ListCreateAPIView):
     queryset = Producto.objects.select_related('categoria').order_by('pk')
     serializer_class = ProductoSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Producto.objects.select_related('categoria')
     serializer_class = ProductoSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 def _session_cart(request):
