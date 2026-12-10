@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="Encuentra herramientas, materiales y todo lo que necesitas para tus proyectos en Ferresteban.">
+  <title>Ferresteban | Ferretería para tus proyectos</title>
+  <link rel="stylesheet" href="{% static 'productos/catalogo.css' %}">
+</head>
+<body>
+  <div class="announcement">
+    <span class="announcement__spark" aria-hidden="true"></span>
+    Despacho gratis en compras sobre $49.990 <span class="announcement__separator">·</span> Envíos a todo Chile
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/productos/" aria-label="Ferresteban, inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M8 29.5 19.8 8l3.6 6.6L15.8 29.5H8Z" fill="currentColor"/>
+          <path d="m22.8 18.6 5.9 10.9h-7.5l-2.7-5 4.3-5.9Z" fill="currentColor" opacity=".68"/>
+          <path d="M27.1 8.5h5.1v5.1h-5.1z" fill="#F4A640"/>
+        </svg>
+      </span>
+      <span class="brand__name">ferre<span>steban</span></span>
+    </a>
+
+    <div class="header-search">
+      <label class="search-box" for="product-search">
+        <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="product-search" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" aria-label="Buscar productos">
+        <kbd>⌘ K</kbd>
+      </label>
+    </div>
+
+    <div class="header-actions">
+      {% include "productos/_account_menu.html" %}
+      <a class="cart-button" href="{% url 'cart' %}" aria-label="Carro de compras, {{ cart_count }} {% if cart_count == 1 %}producto{% else %}productos{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L21 9H6"></path>
+          <circle cx="9.5" cy="20" r="1.2"></circle>
+          <circle cx="18" cy="20" r="1.2"></circle>
+        </svg>
+        <span>Mi carro</span>
+        <span class="cart-button__count" aria-live="polite">{{ cart_count }}</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="Navegación principal">
+    <div class="category-nav__inner">
+      <a class="category-nav__link category-nav__link--active" href="#catalogo">Todos los productos</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Herramientas manuales">Herramientas</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Herramientas eléctricas">Eléctricas</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Fijaciones y anclajes">Fijaciones</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Pinturas y adhesivos">Pinturas</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Gasfitería y electricidad">Gasfitería y electricidad</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Seguridad y protección">Seguridad</a>
+      <a class="category-nav__link" href="#catalogo" data-category-link="Jardín y exterior">Jardín</a>
+    </div>
+  </nav>
+
+  {% include "productos/_messages.html" %}
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="eyebrow"><span></span> TODO PARA CONSTRUIR Y REPARAR</p>
+        <h1 id="hero-title">Tus proyectos,<br>en <em>buenas manos.</em></h1>
+        <p class="hero__description">Herramientas y materiales de confianza para que cada idea tome forma.</p>
+        <a class="hero__button" href="#catalogo">
+          Explorar productos
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+        </a>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <img class="hero__image" src="{% static 'productos/images/carpinteria.jpg' %}?v=2" alt="">
+        <div class="hero__image-overlay"></div>
+        <div class="hero__badge"><span>BUENA CALIDAD</span><strong>Buen trabajo.</strong></div>
+      </div>
+      <div class="hero__index"><span>01</span><i></i> HECHO PARA DURAR</div>
+    </section>
+
+    <section class="benefits" aria-label="Beneficios de comprar en Ferresteban">
+      <div class="benefit">
+        <span class="benefit__icon benefit__icon--green" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="17.5" cy="18" r="1.5"></circle></svg>
+        </span>
+        <div><strong>Despacho a todo Chile</strong><span>Tu compra llega donde estés</span></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon benefit__icon--orange" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+        </span>
+        <div><strong>Calidad garantizada</strong><span>Productos para durar</span></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon benefit__icon--blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m8 12 2.7 2.7a2 2 0 0 0 2.8 0l3.8-3.8"></path><path d="m3 9 4-4 4 4-4 4-4-4ZM13 8l4-3 4 4-3 4"></path><path d="m2 14 5 5M22 13l-5 6"></path></svg>
+        </span>
+        <div><strong>Compra con confianza</strong><span>Atención cercana y experta</span></div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="catalog__heading">
+        <div>
+          <p class="eyebrow eyebrow--muted">ELIGE LO QUE NECESITAS</p>
+          <h2 id="catalog-title">Productos para <em>manos a la obra.</em></h2>
+        </div>
+        <div class="catalog__summary">
+          <span class="catalog__count" id="results-count">{{ productos|length }}</span>
+          <span id="results-label">productos disponibles</span>
+        </div>
+      </div>
+
+      <div class="catalog__toolbar">
+        <p>Desde el primer clavo hasta el último detalle.</p>
+        <label class="catalog-search" for="catalog-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="catalog-search" type="search" placeholder="Buscar en productos..." autocomplete="off" aria-label="Buscar en el catálogo">
+        </label>
+      </div>
+
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        {% for producto in productos %}
+        <article class="product-card" data-product-card data-search="{{ producto.nombre|lower }} {{ producto.categoria.nombre|lower }}" data-product-name="{{ producto.nombre|lower }}" data-product-category="{{ producto.categoria.nombre|lower }}">
+          <div class="product-card__visual product-card__visual--{{ forloop.counter0|divisibleby:4|yesno:'sage,cream' }}">
+            <span class="product-card__category">{{ producto.categoria.nombre }}</span>
+            {% if producto.imagen_archivo %}
+            <img
+              class="product-card__image"
+              src="{{ producto.imagen_archivo.url }}"
+              alt="{{ producto.nombre }}"
+              loading="lazy">
+            {% elif producto.imagen_url %}
+            <img
+              class="product-card__image"
+              src="{{ producto.imagen_url }}"
+              alt="{{ producto.nombre }}"
+              loading="lazy">
+            {% endif %}
+            {% if producto.stock == 0 %}
+            <span class="stock-badge stock-badge--out">Agotado</span>
+            {% elif producto.stock <= 5 %}
+            <span class="stock-badge stock-badge--low">Últimas unidades</span>
+            {% else %}
+            <span class="stock-badge">Disponible</span>
+            {% endif %}
+          </div>
+          <div class="product-card__body">
+            <h3>{{ producto.nombre }}</h3>
+            {% if producto.imagen_credito or producto.imagen_fuente_url %}
+            <p class="product-card__image-credit">
+              {{ producto.imagen_credito }}
+              {% if producto.imagen_fuente_url %}
+              <a href="{{ producto.imagen_fuente_url }}" target="_blank" rel="noopener noreferrer">Fuente</a>
+              {% endif %}
+            </p>
+            {% endif %}
+            <div class="product-card__meta">
+              <span class="product-card__stock">{% if producto.stock > 0 %}{{ producto.stock }} disponibles{% else %}Consulta reposición{% endif %}</span>
+              <span class="product-card__rating" aria-label="Recomendado">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg>
+                <span>Para tu proyecto</span>
+              </span>
+            </div>
+            <div class="product-card__purchase">
+              <p class="product-card__price"><span>CLP</span> ${{ producto.precio|floatformat:"0g" }}</p>
+              <form method="post" action="{% url 'add_to_cart' producto.pk %}">
+                {% csrf_token %}
+                <button class="add-button" type="submit" {% if producto.stock == 0 %}disabled{% endif %} aria-label="Agregar {{ producto.nombre }} al carro">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <div class="catalog-empty catalog-empty--initial">
+          <svg class="catalog-empty__icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 18h32v22H8zM17 18v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M8 25h32M21 25v4h6v-4"></path>
+          </svg>
+          <h3>Pronto tendremos productos para ti</h3>
+          <p>Estamos preparando nuestro catálogo. Vuelve a visitarnos pronto.</p>
+        </div>
+        {% endfor %}
+        <div class="catalog-empty" id="no-results" hidden>
+          <svg class="catalog-empty__icon" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="21" cy="21" r="12"></circle>
+            <path d="m30 30 10 10"></path>
+          </svg>
+          <h3>No encontramos ese producto</h3>
+          <p>Prueba con otro nombre o busca por categoría.</p>
+        </div>
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="/productos/" aria-label="Ferresteban, inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M8 29.5 19.8 8l3.6 6.6L15.8 29.5H8Z" fill="currentColor"/><path d="m22.8 18.6 5.9 10.9h-7.5l-2.7-5 4.3-5.9Z" fill="currentColor" opacity=".68"/><path d="M27.1 8.5h5.1v5.1h-5.1z" fill="#F4A640"/></svg>
+      </span>
+      <span class="brand__name">ferre<span>steban</span></span>
+    </a>
+    <p>La ferretería que acompaña tus proyectos, de norte a sur.</p>
+    <span class="site-footer__copy">
+      <a href="{% url 'customer_consultation' %}">Enviar una consulta</a>
+      <span>Visitas en esta sesión: {{ visit_count }}</span>
+      Ferresteban · Hecho para durar · Imágenes de Unsplash, Wikimedia Commons y Flickr.
+    </span>
+  </footer>
+  <script src="{% static 'productos/catalogo.js' %}" defer></script>
+</body>
+</html>
