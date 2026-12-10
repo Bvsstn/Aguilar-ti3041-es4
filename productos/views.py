@@ -23,13 +23,13 @@ from rest_framework.permissions import AllowAny
 from .serializers import ProductoSerializer
 
 
-class ProductoListAPIView(generics.ListAPIView):
+class ProductoListAPIView(generics.ListCreateAPIView):
     queryset = Producto.objects.select_related('categoria').order_by('pk')
     serializer_class = ProductoSerializer
     permission_classes = [AllowAny]
 
 
-class ProductoDetailAPIView(generics.RetrieveAPIView):
+class ProductoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Producto.objects.select_related('categoria')
     serializer_class = ProductoSerializer
     permission_classes = [AllowAny]
