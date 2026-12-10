@@ -18,8 +18,21 @@ from .forms import (
 )
 from .models import Categoria, Producto
 
-from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import ProductoSerializer
+
+
+class ProductoListAPIView(generics.ListAPIView):
+    queryset = Producto.objects.select_related('categoria').order_by('pk')
+    serializer_class = ProductoSerializer
+    permission_classes = [AllowAny]
+
+
+class ProductoDetailAPIView(generics.RetrieveAPIView):
+    queryset = Producto.objects.select_related('categoria')
+    serializer_class = ProductoSerializer
+    permission_classes = [AllowAny]
 
 
 def _session_cart(request):

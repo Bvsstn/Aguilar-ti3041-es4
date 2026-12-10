@@ -18,6 +18,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
+from productos import views
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -33,8 +34,10 @@ urlpatterns = [
          name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(),
          name='token_refresh'),
-    # Endpoints de nuestra App
-
+    path('api/productos/', views.ProductoListAPIView.as_view(),
+         name='api_producto_list'),
+    path('api/productos/<int:pk>/', views.ProductoDetailAPIView.as_view(),
+         name='api_producto_detail'),
 ]
 
 
